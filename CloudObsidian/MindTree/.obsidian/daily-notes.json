@@ -1,6 +1,0 @@
-{
-  "folder": "diary",
-  "format": "YYYYMMDD",
-  "template": "_resource/template/diary_template",
-  "autorun": true
-}

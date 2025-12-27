@@ -1,7 +1,0 @@
-{
-  "openExternalURLs": true,
-  "enableAdblocking": true,
-  "customSearchEngine": "https://sogou.com/?q=%s",
-  "searchEngine": "custom",
-  "markdownPath": "收藏/网页剪藏"
-}
