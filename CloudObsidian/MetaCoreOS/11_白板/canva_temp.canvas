@@ -1,0 +1,9 @@
+{
+	"nodes":[
+		{"id":"fa03041061a1d371","x":-460,"y":-340,"width":400,"height":400,"type":"file","file":"Collect/微信文章/微信文章收藏-未整理.md"},
+		{"id":"28b4054e0fe44453","x":100,"y":-320,"width":200,"height":260,"color":"3","type":"file","file":"11_白板/canva_temp.canvas"},
+		{"id":"467d2b5825ea10ce","x":100,"y":20,"width":400,"height":400,"type":"file","file":"Collect/网页剪藏/mcp-server案例分享-5 分钟搭建 AI 智能体！用 MCP Server 一键生成上市公司财报 HTML.md"},
+		{"id":"6d5766f6dc4294b9","x":-240,"y":190,"width":250,"height":60,"type":"text","text":"真好"}
+	],
+	"edges":[]
+}

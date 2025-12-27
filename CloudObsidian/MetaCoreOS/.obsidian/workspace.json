@@ -1,0 +1,303 @@
+{
+  "main": {
+    "id": "5c1acae5c08924f6",
+    "type": "split",
+    "children": [
+      {
+        "id": "53cac6cbc785e604",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "e636f1cb840102d1",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "diary/20251213.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "20251213"
+            }
+          },
+          {
+            "id": "483b783b450bc548",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "diary/20251223.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "20251223"
+            }
+          },
+          {
+            "id": "5fc261cf9454aa28",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "note/工具笔记/Obsidian obshare飞书.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "Obsidian obshare飞书"
+            }
+          },
+          {
+            "id": "2f9da2f398df9f69",
+            "type": "leaf",
+            "state": {
+              "type": "webviewer",
+              "state": {
+                "url": "https://itlueqqx8t.feishu.cn/docx/XUJmdxbf7octOFx3Vt0c3KJ3nWe",
+                "title": "快速配置您的ObShare - 飞书云文档",
+                "mode": "webview"
+              },
+              "icon": "globe-2",
+              "title": "快速配置您的ObShare - 飞书云文档"
+            }
+          },
+          {
+            "id": "b003887226e8e2e2",
+            "type": "leaf",
+            "state": {
+              "type": "webviewer",
+              "state": {
+                "url": "https://mp.weixin.qq.com/s/IpZTHN8C9LJB1XqSTYMhdg",
+                "title": "微信公众平台",
+                "mode": "webview"
+              },
+              "icon": "globe-2",
+              "title": "微信公众平台"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "3939555b6623200d",
+    "type": "split",
+    "children": [
+      {
+        "id": "973db61d3ed0f0c6",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "cd2f9eb0fc1d6d41",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "e263021c6efc028b",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": true,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "3f5343fbd0d595e3",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "baaaf7a29cd1ff68",
+    "type": "split",
+    "children": [
+      {
+        "id": "78a40c705b95e9c2",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "57dc6a5317f6112c",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "diary/20251213.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "20251213 的反向链接列表"
+            }
+          },
+          {
+            "id": "61a300c06b97640e",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "diary/20251223.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": false
+              },
+              "icon": "links-going-out",
+              "title": "20251223 的出链列表"
+            }
+          },
+          {
+            "id": "ecb92af9fd2c033d",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "0af23f13c1923fb3",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "e73bfe672db0d7c0",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "diary/20251213.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "20251213 的大纲"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "horizontal",
+    "width": 511.5
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "daily-notes:打开/创建今天的日记": false,
+      "zk-prefixer:创建时间戳笔记": false,
+      "publish:发布更改": false,
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "markdown-importer:打开 Markdown 格式转换器": false,
+      "workspaces:管理工作区布局": false,
+      "bases:创建新数据库": false,
+      "obsidian-excalidraw-plugin:新建绘图文件": false,
+      "obsidian-local-images-plus:Local Images Plus  0.16.4\r\nLocalize attachments (plugin folder)": false
+    }
+  },
+  "active": "483b783b450bc548",
+  "lastOpenFiles": [
+    "10_日记/2025-12-25.md",
+    "diary/20251223.md",
+    "diary/20251221.md",
+    "diary/20251220.md",
+    "diary/20251219.md",
+    "essay/202512171620.md",
+    "2025-12-19.md",
+    "essay/202512131912.md",
+    "diary/20251218.md",
+    "diary/20251217.md",
+    "diary/20251216.md",
+    "note/工具笔记/Obsidian obshare飞书.md",
+    "diary/20251213.md",
+    "essay/202512100949.md",
+    "10_日记/2025-12-10.md",
+    "diary/20251214.md",
+    "diary/diary_template.md",
+    "10_日记/2025-12-14.md",
+    "diary/20251213_smith_vista_article.md",
+    "essay/202512131309.md",
+    "10_日记/2025-12-13.md",
+    "share/digitalwave.html",
+    "share/未命名.md",
+    "share/未命名.html",
+    "10_日记/2025-12-11.md",
+    "essay/202512082209.md",
+    "essay/202512112224.md",
+    "essay/202512120028.md",
+    "share/laneway",
+    "note/工具笔记",
+    "note/实践笔记",
+    "note",
+    "_resources/2025 12 11/24cad135df0f421a21b9a499ab747816_MD5.gif",
+    "_resources/2025 12 11/273cce41d1d4015f367148494397c67b_MD5.jpg",
+    "_resources/2025 12 11/ab22cb78b0bc38b597193f5ece1406fc_MD5.webp",
+    "_resources/2025 12 11/eab5b5e7805acdcaae758b40eacdaed1_MD5.jpg",
+    "_resources/2025 12 11/14a126a46915ea973e8a018855a4a706_MD5.jpg",
+    "_resources/2025 12 11/1f88a95c6b4566b3a3ca048f63e886cb_MD5.jpg",
+    "_resources/2025 12 11/f701648f78a677f89c7c696366672058_MD5.jpg",
+    "_resources/2025 12 11",
+    "_resources/${data}/202512112131/273cce41d1d4015f367148494397c67b_MD5.jpg",
+    "_resources/${data}/202512112131/24cad135df0f421a21b9a499ab747816_MD5.gif",
+    "_resources/${data}/202512112131/eab5b5e7805acdcaae758b40eacdaed1_MD5.jpg",
+    "_resources/${data}/202512112131",
+    "_resources/${data}",
+    " 2",
+    "11_白板/test.canvas",
+    "11_白板/canva_temp.canvas"
+  ]
+}

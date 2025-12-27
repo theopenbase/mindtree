@@ -1,0 +1,11 @@
+{
+  "id": "mind-tree",
+  "name": "Mind Tree",
+  "version": "1.0.5-beta",
+  "minAppVersion": "1.9.10",
+  "description": "思维树：AI驱动的思维导图笔记，让每次操作都激发深度思考，知识如树生长。",
+  "author": "瑾智初源",
+  "authorUrl": "https://flowus.cn/jzcy/share/4ce27dd8-615f-4398-aef4-eb0dce751249",
+  "fundingUrl": "https://flowus.cn/jzcy/share/4ce27dd8-615f-4398-aef4-eb0dce751249",
+  "isDesktopOnly": false
+}

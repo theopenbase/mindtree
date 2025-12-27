@@ -1,0 +1,20 @@
+{
+  "quickadd:choice:330f627a-5dc3-4103-a623-7445c892f49c": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "Q"
+    }
+  ],
+  "publish:publish-file": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "P"
+    }
+  ]
+}

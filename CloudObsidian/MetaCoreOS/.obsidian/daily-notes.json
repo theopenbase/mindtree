@@ -1,0 +1,5 @@
+{
+  "folder": "diary",
+  "format": "YYYYMMDD",
+  "template": "diary/diary_template"
+}

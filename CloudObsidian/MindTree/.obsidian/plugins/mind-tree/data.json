@@ -1,0 +1,15 @@
+{
+  "cssAuthorEnable": false,
+  "mtfFileNumPrefixErrMethod": "",
+  "mtfNodeFileOpenMethod": "oneClick",
+  "mtfNodeFileOpenPosition": "openNodeFile",
+  "mtfNodeFileDefaultContent": "",
+  "mtfNodeFileTemplatePath": "",
+  "upUserLocalUuid": "0749fd49-b2e1-4276-9f00-66459da0a4c9",
+  "upLastTime": 1766323206156,
+  "mindMapThemeMode": "dark",
+  "mindMapTheme": "mindTreeThemeDefaultDark",
+  "mindMapExpandLevel": 2,
+  "importDir": "Biji",
+  "getBijiToken": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOjIyNDUwMCwiZW52IjoicHJvZHVjdGlvbiIsImV4cCI6MTc2ODA4Nzg3NiwiaWF0IjoxNzY1NDk1ODc2LCJpc3MiOiJkZGxsX29mZmljYWwifQ.VUG9XA4-lIUs2fiGJ2MtwEO-OE4P34xmkJfd4TM_-q8"
+}

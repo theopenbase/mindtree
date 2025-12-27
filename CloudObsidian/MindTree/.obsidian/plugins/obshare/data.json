@@ -1,0 +1,23 @@
+{
+  "appId": "CObUCH0N/D1oJAxXFJQKmpHuXZ/LtAqxuzcBlqJK+C7gufkq/hGXKg6vE0T3UH84",
+  "appSecret": "Os9HcigAQf8dTw32l9eytLts8HF2iq0Fpt+0lvJCC+rDqBf9/7bvYSyhZB7CWcddTfBD/COW9iCKjf44",
+  "folderToken": "eJjb4pfCQlQTSxDkolcvlgHw9fJiy4HcoJqu8zuYIhafb1e6lBgecbPSh5X7LYcVBEYQqwjsPg==",
+  "userId": "Nq0R3DDrUoV9gl/IMWPllY1iz68nJKERzwnvTAFm5HZ6CtGK",
+  "uploadHistory": [
+    {
+      "title": "202512152038",
+      "url": "https://wyuuaa78xm.feishu.cn/docx/BDd1d0ERUojQZ9x5onCcGVYRnLe",
+      "uploadTime": "2025-12-15 21:51",
+      "docToken": "BDd1d0ERUojQZ9x5onCcGVYRnLe",
+      "permissions": {
+        "isPublic": true,
+        "allowCopy": false,
+        "allowCreateCopy": false
+      }
+    }
+  ],
+  "uploadCount": 1,
+  "agreedToTerms": true,
+  "apiCallCount": 9,
+  "lastResetDate": "2025-12"
+}

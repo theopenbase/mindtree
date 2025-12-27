@@ -1,0 +1,452 @@
+{
+  "main": {
+    "id": "5c1acae5c08924f6",
+    "type": "split",
+    "children": [
+      {
+        "id": "53cac6cbc785e604",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "5fc261cf9454aa28",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "diary/20251220.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "20251220"
+            }
+          },
+          {
+            "id": "9cbc7b84d9e81a48",
+            "type": "leaf",
+            "state": {
+              "type": "webviewer",
+              "state": {
+                "url": "https://flowus.cn/jzcy/share/5a76be3c-0781-46dd-8f50-63952145b27c",
+                "title": "插件下载",
+                "mode": "webview"
+              },
+              "icon": "globe-2",
+              "title": "插件下载"
+            }
+          },
+          {
+            "id": "ec4e23478530ecb3",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "diary/20251223.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "20251223"
+            }
+          },
+          {
+            "id": "e041fa4f0e59e2c4",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "diary/20251221.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "20251221"
+            }
+          },
+          {
+            "id": "5a6185c31d526fd7",
+            "type": "leaf",
+            "state": {
+              "type": "webviewer",
+              "state": {
+                "url": "https://mp.weixin.qq.com/s/T8V0BFzmDTiVPkD5BfBn-w",
+                "title": "Google AI 炸裂更新：免费打造“一人公司”实战全指南",
+                "mode": "webview"
+              },
+              "icon": "globe-2",
+              "title": "Google AI 炸裂更新：免费打造“一人公司”实战全指南"
+            }
+          },
+          {
+            "id": "421b92ee17c3a221",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "diary/20251220.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "20251220"
+            }
+          },
+          {
+            "id": "706d5f28c2a5d31c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "diary/20251220.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "20251220"
+            }
+          },
+          {
+            "id": "cb13e5e9f465d224",
+            "type": "leaf",
+            "state": {
+              "type": "webviewer",
+              "state": {
+                "url": "https://pan.baidu.com/s/1IM62wV9HAgd7OCcUqmSHlw?pwd=twsn#list/path=%2Fsharelink1101432698188-205168069215352%2F12-8%E5%88%86%E9%95%9C%E6%8F%90%E7%A4%BA%E8%AF%8D&parentPath=%2Fsharelink1101432698188-205168069215352",
+                "title": "12-8分镜提示词_免费高速下载|百度网盘-分享无限制",
+                "mode": "webview"
+              },
+              "icon": "globe-2",
+              "title": "12-8分镜提示词_免费高速下载|百度网盘-分享无限制"
+            }
+          },
+          {
+            "id": "7dc2c034ecce8627",
+            "type": "leaf",
+            "state": {
+              "type": "webviewer",
+              "state": {
+                "url": "https://mp.weixin.qq.com/s/m_gNmRMwaWHoe3UIAUquUg",
+                "title": "AI 改造我的律师工作流",
+                "mode": "webview"
+              },
+              "icon": "globe-2",
+              "title": "AI 改造我的律师工作流"
+            }
+          },
+          {
+            "id": "25c5ca92a0d38b0d",
+            "type": "leaf",
+            "state": {
+              "type": "webviewer",
+              "state": {
+                "url": "https://mp.weixin.qq.com/s/huM67wqiq0uodPEyxdrm5w",
+                "title": "谷歌没做完的事，被它跑通了。",
+                "mode": "webview"
+              },
+              "icon": "globe-2",
+              "title": "谷歌没做完的事，被它跑通了。"
+            }
+          }
+        ]
+      },
+      {
+        "id": "7674051bd747707c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "84757d7292996755",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "site/xushi/1.3_叙事提炼 Narrative Distillation.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "1.3_叙事提炼 Narrative Distillation"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "3939555b6623200d",
+    "type": "split",
+    "children": [
+      {
+        "id": "973db61d3ed0f0c6",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "cd2f9eb0fc1d6d41",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "e263021c6efc028b",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "具身",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "3f5343fbd0d595e3",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "baaaf7a29cd1ff68",
+    "type": "split",
+    "children": [
+      {
+        "id": "78a40c705b95e9c2",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "57dc6a5317f6112c",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "diary/20251213.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "20251213 的反向链接列表"
+            }
+          },
+          {
+            "id": "61a300c06b97640e",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": false
+              },
+              "icon": "links-going-out",
+              "title": "出链"
+            }
+          },
+          {
+            "id": "ecb92af9fd2c033d",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "0af23f13c1923fb3",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "e73bfe672db0d7c0",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "diary/20251213.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "20251213 的大纲"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "daily-notes:打开/创建今天的日记": false,
+      "zk-prefixer:创建时间戳笔记": false,
+      "publish:发布更改": false,
+      "switcher:打开快速切换": true,
+      "templates:插入模板": false,
+      "canvas:新建白板": false,
+      "command-palette:打开命令面板": true,
+      "markdown-importer:打开 Markdown 格式转换器": true,
+      "workspaces:管理工作区布局": true,
+      "bases:创建新数据库": true,
+      "obsidian-excalidraw-plugin:新建绘图文件": false,
+      "obsidian-local-images-plus:Local Images Plus  0.16.4\r\nLocalize attachments (plugin folder)": true,
+      "graph:查看关系图谱": false,
+      "obshare:分享当前页面": false
+    }
+  },
+  "floating": {
+    "id": "190a6502c4aac42f",
+    "type": "floating",
+    "children": [
+      {
+        "id": "a02ee6ab7f683284",
+        "type": "window",
+        "children": [
+          {
+            "id": "488b828aa093b636",
+            "type": "tabs",
+            "children": [
+              {
+                "id": "22bdba7834c07397",
+                "type": "leaf",
+                "state": {
+                  "type": "markdown",
+                  "state": {
+                    "file": "diary/20251224.md",
+                    "mode": "source",
+                    "source": false,
+                    "backlinks": false
+                  },
+                  "icon": "lucide-file",
+                  "title": "20251224"
+                }
+              },
+              {
+                "id": "aeb74a2ef05f07f0",
+                "type": "leaf",
+                "state": {
+                  "type": "webviewer",
+                  "state": {
+                    "url": "https://mp.weixin.qq.com/s/82qaWOJ7_HehBO97mN6ocw",
+                    "title": "当十几岁的青少年开始运营自己的AI公司",
+                    "mode": "webview"
+                  },
+                  "icon": "globe-2",
+                  "title": "当十几岁的青少年开始运营自己的AI公司"
+                }
+              }
+            ]
+          }
+        ],
+        "direction": "vertical",
+        "x": 768,
+        "y": 296,
+        "width": 1024,
+        "height": 800,
+        "maximize": false,
+        "zoom": 0
+      }
+    ]
+  },
+  "active": "5fc261cf9454aa28",
+  "lastOpenFiles": [
+    "essay/202512271951.md",
+    "essay/202512271939.md",
+    "essay/202512271829.md",
+    "diary/20251219.md",
+    "essay/202512271130.md",
+    "diary/20251224.md",
+    "diary/20251227.md",
+    "diary/20251225.md",
+    "diary/20251222.md",
+    "diary/20251223.md",
+    "essay/202512252239.md",
+    "essay/202512252218.md",
+    "prompt/望岳商业分析引擎 (WANG YUE Business Analysis Engine).md",
+    "diary/20251215.md",
+    "prompt/让AI按照市场验证、MVP路径、风险预判的框架，输出真正能用的创业方案.md",
+    "cohort.md",
+    "prompt/Gemini Prompt 小红书爆款专家-流量黑客.md",
+    "prompt/Gemini Prompt 直接开源！我把「顶尖商业咨询」写进了一套 AI 指令里.md",
+    "prompt/Gemini Prompt 歌词创作者.md",
+    "prompt/爆款营销文案操盘手.md",
+    "site/xushi/1.4.1_分支主题.md",
+    "site/xushi/1.4_叙事谢林点.md",
+    "site/xushi/1.3_叙事提炼 Narrative Distillation.md",
+    "site/xushi/1.2_向特斯拉学习售卖意义.md",
+    "site/xushi/1.1_更好的科技叙事.md",
+    "site/xushi/0_思维树.md",
+    "inBox/inBox/Pictures/IMG_20251123_223644.jpg",
+    "inBox/inBox/Pictures/mmexport5e9b60a7bfe7bcb4c94dee32eaf6424e_1764412211554.jpeg",
+    "inBox/inBox/Pictures/IMG_20251124_174223.jpg",
+    "inBox/inBox/Pictures/IMG_20251129_082945.jpg",
+    "inBox/inBox/Pictures/IMG_20251124_143425.jpg",
+    "inBox/inBox/Pictures/IMG_20251123_165834.jpg",
+    "inBox/inBox/Pictures/IMG_20251123_223353.jpg",
+    "inBox/inBox/Pictures/IMG_20251129_114020.jpg",
+    "inBox/inBox/Pictures/IMG_20251124_125949.jpg",
+    "inBox/inBox/Pictures/mmexportb240ea28d629656922217d20e5194b5a_1764412221618.jpeg",
+    "inBox/inBox/History/note_102",
+    "inBox/inBox/Pictures",
+    "inBox/inBox/Backups",
+    "inBox/inBox/History",
+    "inBox/inBox/Attach",
+    "inBox/inBox/Video",
+    "inBox/inBox/Voice",
+    "inBox/inBox",
+    "inBox",
+    "未命名",
+    "未命名.canvas",
+    "11_白板/test.canvas",
+    "11_白板/canva_temp.canvas"
+  ]
+}

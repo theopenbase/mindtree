@@ -1,0 +1,433 @@
+{
+  "main": {
+    "id": "5c1acae5c08924f6",
+    "type": "split",
+    "children": [
+      {
+        "id": "53cac6cbc785e604",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "5fc261cf9454aa28",
+            "type": "leaf",
+            "state": {
+              "type": "mind-tree-file-view",
+              "state": {
+                "file": "00_Notes/0_思维树.md"
+              },
+              "icon": "lucide-file",
+              "title": "0_思维树"
+            }
+          },
+          {
+            "id": "9cbc7b84d9e81a48",
+            "type": "leaf",
+            "state": {
+              "type": "webviewer",
+              "state": {
+                "url": "https://flowus.cn/jzcy/share/5a76be3c-0781-46dd-8f50-63952145b27c",
+                "title": "插件下载",
+                "mode": "webview"
+              },
+              "icon": "globe-2",
+              "title": "插件下载"
+            }
+          },
+          {
+            "id": "ec4e23478530ecb3",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "新标签页"
+            }
+          },
+          {
+            "id": "e041fa4f0e59e2c4",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "diary/20251221.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "20251221"
+            }
+          },
+          {
+            "id": "5a6185c31d526fd7",
+            "type": "leaf",
+            "state": {
+              "type": "webviewer",
+              "state": {
+                "url": "https://mp.weixin.qq.com/s/T8V0BFzmDTiVPkD5BfBn-w",
+                "title": "Google AI 炸裂更新：免费打造“一人公司”实战全指南",
+                "mode": "webview"
+              },
+              "icon": "globe-2",
+              "title": "Google AI 炸裂更新：免费打造“一人公司”实战全指南"
+            }
+          },
+          {
+            "id": "421b92ee17c3a221",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "diary/20251220.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "20251220"
+            }
+          },
+          {
+            "id": "706d5f28c2a5d31c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "diary/20251220.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "20251220"
+            }
+          },
+          {
+            "id": "cb13e5e9f465d224",
+            "type": "leaf",
+            "state": {
+              "type": "webviewer",
+              "state": {
+                "url": "https://pan.baidu.com/s/1IM62wV9HAgd7OCcUqmSHlw?pwd=twsn#list/path=%2Fsharelink1101432698188-205168069215352%2F12-8%E5%88%86%E9%95%9C%E6%8F%90%E7%A4%BA%E8%AF%8D&parentPath=%2Fsharelink1101432698188-205168069215352",
+                "title": "12-8分镜提示词_免费高速下载|百度网盘-分享无限制",
+                "mode": "webview"
+              },
+              "icon": "globe-2",
+              "title": "12-8分镜提示词_免费高速下载|百度网盘-分享无限制"
+            }
+          },
+          {
+            "id": "7dc2c034ecce8627",
+            "type": "leaf",
+            "state": {
+              "type": "webviewer",
+              "state": {
+                "url": "https://mp.weixin.qq.com/s/m_gNmRMwaWHoe3UIAUquUg",
+                "title": "AI 改造我的律师工作流",
+                "mode": "webview"
+              },
+              "icon": "globe-2",
+              "title": "AI 改造我的律师工作流"
+            }
+          },
+          {
+            "id": "25c5ca92a0d38b0d",
+            "type": "leaf",
+            "state": {
+              "type": "webviewer",
+              "state": {
+                "url": "https://mp.weixin.qq.com/s/huM67wqiq0uodPEyxdrm5w",
+                "title": "谷歌没做完的事，被它跑通了。",
+                "mode": "webview"
+              },
+              "icon": "globe-2",
+              "title": "谷歌没做完的事，被它跑通了。"
+            }
+          },
+          {
+            "id": "842b6be3295b649b",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Biji/利用Get笔记和Obsidian打造个人外脑数据库.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
+              },
+              "icon": "lucide-file",
+              "title": "利用Get笔记和Obsidian打造个人外脑数据库"
+            }
+          }
+        ],
+        "currentTab": 10
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "3939555b6623200d",
+    "type": "split",
+    "children": [
+      {
+        "id": "973db61d3ed0f0c6",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "cd2f9eb0fc1d6d41",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "byCreatedTime",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "e263021c6efc028b",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "3f5343fbd0d595e3",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "baaaf7a29cd1ff68",
+    "type": "split",
+    "children": [
+      {
+        "id": "78a40c705b95e9c2",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "57dc6a5317f6112c",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "diary/20251213.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "20251213 的反向链接列表"
+            }
+          },
+          {
+            "id": "61a300c06b97640e",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": false
+              },
+              "icon": "links-going-out",
+              "title": "出链"
+            }
+          },
+          {
+            "id": "ecb92af9fd2c033d",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "0af23f13c1923fb3",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "e73bfe672db0d7c0",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "diary/20251213.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "20251213 的大纲"
+            }
+          },
+          {
+            "id": "835703c6d733540b",
+            "type": "leaf",
+            "state": {
+              "type": "mind-tree-tool-view",
+              "state": {},
+              "icon": "lucide-briefcase",
+              "title": "思维树工具"
+            }
+          }
+        ],
+        "currentTab": 5
+      }
+    ],
+    "direction": "horizontal",
+    "width": 867.5,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "daily-notes:打开/创建今天的日记": false,
+      "zk-prefixer:创建时间戳笔记": false,
+      "publish:发布更改": false,
+      "switcher:打开快速切换": true,
+      "templates:插入模板": false,
+      "canvas:新建白板": false,
+      "command-palette:打开命令面板": true,
+      "markdown-importer:打开 Markdown 格式转换器": true,
+      "workspaces:管理工作区布局": true,
+      "bases:创建新数据库": false,
+      "graph:查看关系图谱": false,
+      "obsidian-excalidraw-plugin:新建绘图文件": false,
+      "obsidian-local-images-plus:Local Images Plus  0.16.4\r\nLocalize attachments (plugin folder)": false,
+      "obshare:分享当前页面": false
+    }
+  },
+  "floating": {
+    "id": "190a6502c4aac42f",
+    "type": "floating",
+    "children": [
+      {
+        "id": "52f0ec1e0997e4b6",
+        "type": "window",
+        "children": [
+          {
+            "id": "1c00355859592183",
+            "type": "tabs",
+            "children": [
+              {
+                "id": "a804a86cce882942",
+                "type": "leaf",
+                "state": {
+                  "type": "webviewer",
+                  "state": {
+                    "url": "https://flowus.cn/jzcy/share/bdc44f40-7014-4993-8465-72b4172ca78d",
+                    "title": "系统_获取GET笔记TOKEN",
+                    "mode": "webview"
+                  },
+                  "icon": "globe-2",
+                  "title": "系统_获取GET笔记TOKEN"
+                }
+              }
+            ]
+          }
+        ],
+        "direction": "vertical",
+        "x": 768,
+        "y": 296,
+        "width": 1024,
+        "height": 800,
+        "maximize": false,
+        "zoom": 0
+      }
+    ]
+  },
+  "active": "842b6be3295b649b",
+  "lastOpenFiles": [
+    "未命名.base",
+    "inBox/20251225 会议纪要.md",
+    "Notes",
+    "JoyinLaw/精V/公众号：律鹿/AI 时代的三大基建如何重塑法律工作.md",
+    "JoyinLaw/精V/公众号：律鹿",
+    "inBox/Pictures/IMG_20251123_100657.jpg",
+    "inBox/Pictures/IMG_20251123_103658.jpg",
+    "inBox/Pictures/IMG_20251123_090212.jpg",
+    "JoyinLaw/精V/公众号：知加Law",
+    "inBox/Pictures/IMG_20251123_100345.jpg",
+    "inBox/Pictures/IMG_20251123_090140.jpg",
+    "JoyinLaw/精V/公众号：极客律师",
+    "inBox/Pictures/IMG_20251123_091434.jpg",
+    "inBox/Pictures/IMG_20251123_091029.jpg",
+    "inBox/Pictures/IMG_20251123_091645.jpg",
+    "inBox/Pictures/IMG_20251123_090440.jpg",
+    "inBox/Pictures/IMG_20251123_091337.jpg",
+    "JoyinLaw/精V",
+    "JoyinLaw",
+    "inBox/Export/1764070347294.md",
+    "inBox/Export/1764452272342.md",
+    "inBox/Pictures",
+    "inBox/Backups",
+    "inBox/Attach",
+    "inBox/Export",
+    "Biji/利用Get笔记和Obsidian打造个人外脑数据库.md",
+    "Biji/工作流与叙事能力的思考.md",
+    "Biji/my tree功能体验与get笔记导入感受.md",
+    "Biji/AI时代对商业模式、个人发展与团队协作的思考.md",
+    "Biji/👏 欢迎来到 Get 笔记.md",
+    "Biji/关于收卡标准与个人成长的思考.md",
+    "Biji/界碑见证清华与长沙的历史渊源.md",
+    "Biji/“草台班子”理论的解读与创业启示.md",
+    "Biji/跨年月主题与个人发展规划.md",
+    "Biji/人工智能的空间智能：从视觉到理解世界的下一步.md",
+    "Biji/埃里克·托伦伯格：媒体、机构和风险的未来.md",
+    "Biji/AI阶层的崛起与未来展望.md",
+    "Biji/AI阶层论与想法家的时代.md",
+    "Biji/打造个人IP与内容创作的策略与工具.md",
+    "Biji/通过工程化思维实现健康减重与自我数字化.md",
+    "Biji/红绿灯.md",
+    "Biji/近期计划与习惯培养.md",
+    "Biji/1862060442071963952.md",
+    "Biji/扩展人机带宽的路径与思考.md",
+    "Biji/自我塑造与立体共识构建的三阶段计划.md",
+    "Biji/🤔️AI 的 N 种想象力.md",
+    "未命名.canvas",
+    "11_白板/test.canvas",
+    "11_白板/canva_temp.canvas"
+  ]
+}

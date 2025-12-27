@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>航浪效果模拟器 (Wake Simulator)</title>
+  <style>
+    html,body{margin:0;height:100%;background:#05070c;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+    #ui{
+      position:fixed;left:12px;top:12px;z-index:10;
+      padding:10px 12px;border-radius:12px;
+      background:rgba(20,25,35,.55);backdrop-filter: blur(10px);
+      color:#d6defa;font-size:12px;line-height:1.45;max-width:360px
+    }
+    #ui b{color:#fff}
+    #ui .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+    #ui label{display:flex;align-items:center;gap:6px}
+    #ui input[type="range"]{width:140px}
+    canvas{display:block}
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <div><b>航浪模拟器</b>（拖动鼠标：移动/转向；滚轮：速度；空格：暂停）</div>
+    <div class="row">
+      <label>速度 <input id="speed" type="range" min="0" max="220" value="140"/></label>
+      <label>浪角 <input id="angle" type="range" min="10" max="70" value="38"/></label>
+    </div>
+    <div class="row">
+      <label>泡沫 <input id="foam" type="range" min="0" max="200" value="120"/></label>
+      <label>尾迹 <input id="trail" type="range" min="0" max="200" value="120"/></label>
+    </div>
+    <div style="opacity:.85;margin-top:6px">
+      提示：浪角越小越“锐”，速度越高尾迹越长；泡沫越高越“白沫炸裂”。
+    </div>
+  </div>
+  <canvas id="c"></canvas>
+
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d', { alpha: false });
+
+  const speedEl = document.getElementById('speed');
+  const angleEl = document.getElementById('angle');
+  const foamEl  = document.getElementById('foam');
+  const trailEl = document.getElementById('trail');
+
+  let W=0,H=0,DPR=1;
+  function resize(){
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = canvas.width  = Math.floor(innerWidth * DPR);
+    H = canvas.height = Math.floor(innerHeight * DPR);
+    canvas.style.width = innerWidth + "px";
+    canvas.style.height = innerHeight + "px";
+  }
+  addEventListener('resize', resize); resize();
+
+  // --- tiny value noise for water texture ---
+  const perm = new Uint8Array(512);
+  const p = new Uint8Array(256);
+  for (let i=0;i<256;i++) p[i]=i;
+  for (let i=255;i>0;i--){
+    const j = (Math.random()*(i+1))|0;
+    const t = p[i]; p[i]=p[j]; p[j]=t;
+  }
+  for (let i=0;i<512;i++) perm[i]=p[i&255];
+
+  function fade(t){ return t*t*t*(t*(t*6-15)+10); }
+  function lerp(a,b,t){ return a + (b-a)*t; }
+  function grad(hash, x, y){
+    const h = hash & 3;
+    const u = h < 2 ? x : y;
+    const v = h < 2 ? y : x;
+    return ((h&1)?-u:u) + ((h&2)?-2*v:2*v);
+  }
+  function noise2D(x,y){
+    const X = Math.floor(x) & 255;
+    const Y = Math.floor(y) & 255;
+    const xf = x - Math.floor(x);
+    const yf = y - Math.floor(y);
+    const u = fade(xf), v = fade(yf);
+    const aa = perm[X + perm[Y]];
+    const ab = perm[X + perm[Y+1]];
+    const ba = perm[X+1 + perm[Y]];
+    const bb = perm[X+1 + perm[Y+1]];
+    const x1 = lerp(grad(aa, xf, yf), grad(ba, xf-1, yf), u);
+    const x2 = lerp(grad(ab, xf, yf-1), grad(bb, xf-1, yf-1), u);
+    return lerp(x1, x2, v) * 0.5;
+  }
+
+  // --- wake particles ---
+  const particles = [];
+  function spawnFoam(x,y,vx,vy,life,sz,bright){
+    particles.push({x,y,vx,vy,life,age:0,sz,bright});
+  }
+
+  // Boat state
+  const boat = {
+    x: innerWidth*0.35, y: innerHeight*0.55,
+    vx: 1, vy: -0.2,
+    heading: -0.2,
+    speed: 140
+  };
+
+  let mouseDown = false;
+  let lastMX=0,lastMY=0;
+  addEventListener('pointerdown', e=>{ mouseDown=true; lastMX=e.clientX; lastMY=e.clientY; });
+  addEventListener('pointerup',   ()=>{ mouseDown=false; });
+  addEventListener('pointermove', e=>{
+    if(!mouseDown) return;
+    const dx = e.clientX - lastMX, dy = e.clientY - lastMY;
+    lastMX=e.clientX; lastMY=e.clientY;
+    boat.x += dx; boat.y += dy;
+
+    // heading points from boat to cursor for intuitive steering
+    const tx = e.clientX, ty = e.clientY;
+    boat.heading = Math.atan2(ty-boat.y, tx-boat.x);
+  });
+
+  addEventListener('wheel', e=>{
+    e.preventDefault();
+    boat.speed = Math.max(0, Math.min(220, boat.speed + (e.deltaY>0?-8:8)));
+    speedEl.value = boat.speed|0;
+  }, {passive:false});
+
+  let paused=false;
+  addEventListener('keydown', e=>{
+    if(e.code === "Space"){ paused=!paused; }
+  });
+
+  // draw helpers
+  function drawBoat(px,py,heading){
+    const s = 16 * DPR;
+    ctx.save();
+    ctx.translate(px,py);
+    ctx.rotate(heading);
+    ctx.beginPath();
+    ctx.moveTo(s*1.2,0);
+    ctx.lineTo(-s*0.8, s*0.6);
+    ctx.lineTo(-s*0.6,0);
+    ctx.lineTo(-s*0.8,-s*0.6);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(255,255,255,0.85)";
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // animation
+  let t = 0;
+  function frame(){
+    requestAnimationFrame(frame);
+    if(paused) return;
+
+    // sync sliders -> state
+    boat.speed = +speedEl.value;
+    const wakeAngleDeg = +angleEl.value;
+    const foamAmt = +foamEl.value;
+    const trailAmt = +trailEl.value;
+
+    // velocity from heading
+    const sp = boat.speed / 60;
+    boat.vx = Math.cos(boat.heading) * sp;
+    boat.vy = Math.sin(boat.heading) * sp;
+
+    // move boat (keep in bounds loosely)
+    boat.x += boat.vx;
+    boat.y += boat.vy;
+    if (boat.x < 0) boat.x = innerWidth;
+    if (boat.x > innerWidth) boat.x = 0;
+    if (boat.y < 0) boat.y = innerHeight;
+    if (boat.y > innerHeight) boat.y = 0;
+
+    // background water (procedural)
+    ctx.fillStyle = "#061027";
+    ctx.fillRect(0,0,W,H);
+
+    // subtle water texture
+    const step = 10 * DPR;
+    const ox = t * 0.008;
+    const oy = t * 0.006;
+    ctx.globalAlpha = 0.35;
+    for(let y=0;y<H;y+=step){
+      for(let x=0;x<W;x+=step){
+        const nx = (x/(120*DPR)) + ox;
+        const ny = (y/(120*DPR)) + oy;
+        const n = noise2D(nx,ny);
+        const a = (n+0.35);
+        if(a<0) continue;
+        ctx.fillStyle = `rgba(30,60,110,${Math.min(0.18,a*0.12)})`;
+        ctx.fillRect(x,y,step,step);
+      }
+    }
+    ctx.globalAlpha = 1;
+
+    // Wake geometry in screen pixels
+    const bx = boat.x * DPR;
+    const by = boat.y * DPR;
+    const hd = boat.heading;
+
+    const backX = bx - Math.cos(hd) * 20 * DPR;
+    const backY = by - Math.sin(hd) * 20 * DPR;
+
+    const wakeLen = (trailAmt/200) * (220 + boat.speed*4) * DPR;
+    const ang = (wakeAngleDeg * Math.PI/180);
+
+    // Two wake arms directions (pointing backward-ish)
+    const arm1 = hd + Math.PI - ang;
+    const arm2 = hd + Math.PI + ang;
+
+    // Central smooth trail (lighter band)
+    const trailW = (10 + boat.speed*0.05) * DPR;
+    const tx = Math.cos(hd + Math.PI) * wakeLen;
+    const ty = Math.sin(hd + Math.PI) * wakeLen;
+
+    const gradTrail = ctx.createLinearGradient(backX, backY, backX+tx, backY+ty);
+    gradTrail.addColorStop(0, "rgba(170,210,255,0.28)");
+    gradTrail.addColorStop(0.35, "rgba(140,190,255,0.10)");
+    gradTrail.addColorStop(1, "rgba(120,170,255,0.0)");
+
+    ctx.strokeStyle = gradTrail;
+    ctx.lineWidth = trailW;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(backX, backY);
+    ctx.lineTo(backX+tx, backY+ty);
+    ctx.stroke();
+
+    // V-shape foamy edges (brighter)
+    function drawArm(a){
+      const ax = Math.cos(a) * wakeLen;
+      const ay = Math.sin(a) * wakeLen;
+      const g = ctx.createLinearGradient(backX, backY, backX+ax, backY+ay);
+      g.addColorStop(0, "rgba(240,250,255,0.55)");
+      g.addColorStop(0.2, "rgba(220,245,255,0.28)");
+      g.addColorStop(1, "rgba(220,245,255,0.0)");
+      ctx.strokeStyle = g;
+      ctx.lineWidth = (3.5 + boat.speed*0.02) * DPR;
+      ctx.beginPath();
+      ctx.moveTo(backX, backY);
+      // slight curvature
+      const cx = backX + ax*0.35 + Math.cos(hd+Math.PI)*18*DPR;
+      const cy = backY + ay*0.35 + Math.sin(hd+Math.PI)*18*DPR;
+      ctx.quadraticCurveTo(cx, cy, backX+ax, backY+ay);
+      ctx.stroke();
+    }
+    drawArm(arm1);
+    drawArm(arm2);
+
+    // Foam particles spawn along wake edges near the boat
+    const spawnRate = (foamAmt/200) * (2 + boat.speed/40);
+    for(let i=0;i<spawnRate;i++){
+      const r = Math.random();
+      const edge = (Math.random()<0.5) ? arm1 : arm2;
+
+      const dist = (8 + r*60) * DPR;
+      const ex = backX + Math.cos(edge) * dist;
+      const ey = backY + Math.sin(edge) * dist;
+
+      // drift outward from edge + backward
+      const out = edge + (Math.random()*0.6 - 0.3);
+      const pvx = Math.cos(out) * (0.25 + Math.random()*0.6) * DPR + Math.cos(hd+Math.PI)*0.8*DPR;
+      const pvy = Math.sin(out) * (0.25 + Math.random()*0.6) * DPR + Math.sin(hd+Math.PI)*0.8*DPR;
+
+      const life = 40 + Math.random()*60 + boat.speed*0.2;
+      const sz = (1.0 + Math.random()*2.5) * DPR;
+      const bright = 0.35 + Math.random()*0.55;
+      spawnFoam(ex,ey,pvx,pvy,life,sz,bright);
+    }
+
+    // Update + draw particles
+    // (Simple integration with fade and slight turbulence)
+    for(let i=particles.length-1;i>=0;i--){
+      const p = particles[i];
+      p.age += 1;
+      const k = p.age / p.life;
+      if(k >= 1){ particles.splice(i,1); continue; }
+
+      // turbulence
+      const n = noise2D((p.x/(140*DPR)) + t*0.01, (p.y/(140*DPR)) + t*0.012);
+      p.vx += n * 0.08 * DPR;
+      p.vy += n * 0.06 * DPR;
+
+      p.x += p.vx;
+      p.y += p.vy;
+
+      const alpha = (1-k) * p.bright;
+      ctx.fillStyle = `rgba(245,252,255,${alpha})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.sz*(1+0.6*k), 0, Math.PI*2);
+      ctx.fill();
+    }
+
+    // draw boat (optional visual anchor)
+    drawBoat(bx,by,hd);
+
+    t += 1;
+  }
+  frame();
+})();
+</script>
+</body>
+</html>

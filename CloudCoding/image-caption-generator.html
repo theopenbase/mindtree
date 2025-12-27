@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片字幕生成器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .input-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 5px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-area:hover {
+            border-color: #4CAF50;
+            background-color: #f9fff9;
+        }
+        
+        .upload-area input[type="file"] {
+            display: none;
+        }
+        
+        .upload-text {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .caption-input {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .caption-input label {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .caption-input textarea {
+            width: 100%;
+            height: 150px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            resize: vertical;
+            font-family: Arial, sans-serif;
+        }
+        
+        .generate-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .generate-btn:hover {
+            background-color: #45a049;
+        }
+        
+        .result-section {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .result-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        #resultImage {
+            max-width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .download-btn {
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            background-color: #0b7dda;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>图片字幕生成器</h1>
+        
+        <div class="input-section">
+            <!-- 图片上传 -->
+            <div class="upload-area" onclick="document.getElementById('imageUpload').click()">
+                <input type="file" id="imageUpload" accept="image/*" onchange="handleImageUpload(event)">
+                <div class="upload-text">点击上传图片</div>
+                <img id="previewImage" style="max-width: 100%; margin-top: 10px; display: none;">
+            </div>
+            
+            <!-- 字幕输入 -->
+            <div class="caption-input">
+                <label for="captionText">输入字幕内容（每行一句）：</label>
+                <textarea id="captionText" placeholder="请输入字幕内容，每行一句话"></textarea>
+                
+                <!-- 字幕样式控制 -->
+                <div class="style-controls" style="margin-top: 15px; display: flex; gap: 20px; align-items: center;">
+                    <div>
+                        <label for="captionColor" style="margin-right: 5px;">字幕颜色：</label>
+                        <input type="color" id="captionColor" value="#00FFFF" style="width: 50px; height: 30px; vertical-align: middle;">
+                    </div>
+                    <div>
+                        <label for="fontSize" style="margin-right: 5px;">字体大小：</label>
+                        <input type="range" id="fontSize" min="12" max="72" value="28" style="width: 100px; vertical-align: middle;">
+                        <span id="fontSizeValue">28</span>px
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 生成按钮 -->
+            <button class="generate-btn" onclick="generateImageWithCaption()">生成带字幕的图片</button>
+        </div>
+        
+        <!-- 水印设置 -->
+        <div class="watermark-section" style="margin-bottom: 30px; padding: 20px; background-color: #f9f9f9; border-radius: 5px;">
+            <h3 style="color: #333; margin-bottom: 15px;">水印设置</h3>
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                <div>
+                    <label for="watermarkText" style="display: block; margin-bottom: 5px;">水印文字：</label>
+                    <input type="text" id="watermarkText" placeholder="输入水印文字（如：南瓜博士）" value="南瓜博士" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 3px;">
+                </div>
+                
+                <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+                    <div>
+                        <label for="watermarkColor" style="margin-right: 5px;">水印颜色：</label>
+                        <input type="color" id="watermarkColor" value="#FFFFFF" style="width: 50px; height: 30px; vertical-align: middle;">
+                    </div>
+                    <div>
+                        <label for="watermarkOpacity" style="margin-right: 5px;">透明度：</label>
+                        <input type="range" id="watermarkOpacity" min="10" max="100" value="80" style="width: 100px; vertical-align: middle;">
+                        <span id="watermarkOpacityValue">80</span>%
+                    </div>
+                    <div>
+                        <label for="watermarkSize" style="margin-right: 5px;">水印大小：</label>
+                        <input type="range" id="watermarkSize" min="10" max="48" value="20" style="width: 100px; vertical-align: middle;">
+                        <span id="watermarkSizeValue">20</span>px
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 结果显示 -->
+        <div class="result-section">
+            <h2>生成结果</h2>
+            <canvas id="resultCanvas" style="display: none;"></canvas>
+            <img id="resultImage" class="hidden">
+            <a id="downloadLink" class="download-btn hidden" download="带字幕的图片.png">下载图片</a>
+        </div>
+        
+        <!-- 实时预览 -->
+        <div class="preview-section" style="margin-top: 30px; padding: 20px; background-color: #f9f9f9; border-radius: 5px;">
+            <h3 style="color: #333; margin-bottom: 15px;">实时预览</h3>
+            <div id="realTimePreview" style="border: 1px solid #ddd; border-radius: 5px; padding: 10px; background-color: white; min-height: 200px; display: flex; justify-content: center; align-items: center;">
+                <span style="color: #999;">请上传图片并输入字幕以查看实时预览</span>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let uploadedImage = null;
+        let previewUpdateTimeout = null;
+        
+        // 配置参数
+        const CONFIG = {
+            MAX_IMAGE_SIZE: 5 * 1024 * 1024, // 5MB
+            MAX_CANVAS_WIDTH: 4096,
+            MAX_CANVAS_HEIGHT: 4096,
+            PREVIEW_THROTTLE: 300 // 预览更新节流时间（毫秒）
+        };
+        
+        // 初始化事件监听器
+        document.addEventListener('DOMContentLoaded', function() {
+            // 字体大小滑块事件
+            const fontSizeSlider = document.getElementById('fontSize');
+            const fontSizeValue = document.getElementById('fontSizeValue');
+            fontSizeSlider.addEventListener('input', function() {
+                fontSizeValue.textContent = this.value;
+                throttleUpdateRealTimePreview();
+            });
+            
+            // 水印控件事件
+            // 水印透明度滑块
+            const watermarkOpacitySlider = document.getElementById('watermarkOpacity');
+            const watermarkOpacityValue = document.getElementById('watermarkOpacityValue');
+            watermarkOpacitySlider.addEventListener('input', function() {
+                watermarkOpacityValue.textContent = this.value;
+                throttleUpdateRealTimePreview();
+            });
+            
+            // 水印大小滑块
+            const watermarkSizeSlider = document.getElementById('watermarkSize');
+            const watermarkSizeValue = document.getElementById('watermarkSizeValue');
+            watermarkSizeSlider.addEventListener('input', function() {
+                watermarkSizeValue.textContent = this.value;
+                throttleUpdateRealTimePreview();
+            });
+            
+            // 字幕输入事件
+            const captionText = document.getElementById('captionText');
+            captionText.addEventListener('input', throttleUpdateRealTimePreview);
+            
+            // 字幕颜色选择事件
+            const captionColor = document.getElementById('captionColor');
+            captionColor.addEventListener('change', throttleUpdateRealTimePreview);
+            
+            // 水印文字输入事件
+            const watermarkText = document.getElementById('watermarkText');
+            watermarkText.addEventListener('input', throttleUpdateRealTimePreview);
+            
+            // 水印颜色选择事件
+            const watermarkColor = document.getElementById('watermarkColor');
+            watermarkColor.addEventListener('change', throttleUpdateRealTimePreview);
+        });
+        
+        // 节流函数，控制预览更新频率
+        function throttleUpdateRealTimePreview() {
+            if (previewUpdateTimeout) {
+                clearTimeout(previewUpdateTimeout);
+            }
+            previewUpdateTimeout = setTimeout(updateRealTimePreview, CONFIG.PREVIEW_THROTTLE);
+        }
+        
+        // 实时预览函数
+        function updateRealTimePreview() {
+            if (!uploadedImage) {
+                return;
+            }
+            
+            const captionText = document.getElementById('captionText').value;
+            if (!captionText.trim()) {
+                return;
+            }
+            
+            const previewContainer = document.getElementById('realTimePreview');
+            
+            // 创建预览Canvas
+            let previewCanvas = previewContainer.querySelector('canvas');
+            if (!previewCanvas) {
+                previewCanvas = document.createElement('canvas');
+                previewCanvas.style.maxWidth = '100%';
+                previewContainer.innerHTML = '';
+                previewContainer.appendChild(previewCanvas);
+            }
+            
+            // 绘制预览
+            drawImageWithCaption(previewCanvas, uploadedImage, true);
+        }
+        
+        // 绘制带字幕的图片（可复用函数）
+        function drawImageWithCaption(canvas, image, isPreview = false) {
+            const captionText = document.getElementById('captionText').value;
+            const captionColor = document.getElementById('captionColor').value;
+            const fontSize = parseInt(document.getElementById('fontSize').value);
+            const lineHeight = fontSize * 1.2;
+            const padding = 15;
+            const backgroundOpacity = 0.8;
+            
+            // 分割字幕为多行
+            const captions = captionText.split('\n').filter(line => line.trim() !== '');
+            
+            const ctx = canvas.getContext('2d');
+            
+            // 计算缩放因子
+            let scaleFactor = 1;
+            if (isPreview) {
+                scaleFactor = Math.min(0.5, 600 / image.width);
+            } else {
+                // 限制Canvas最大尺寸
+                const maxWidth = Math.min(image.width, CONFIG.MAX_CANVAS_WIDTH);
+                const maxHeight = Math.min(image.height, CONFIG.MAX_CANVAS_HEIGHT);
+                scaleFactor = Math.min(maxWidth / image.width, maxHeight / image.height);
+            }
+            
+            // 计算Canvas尺寸 - 与原图尺寸一致，不再额外增加高度
+            const canvasWidth = image.width * scaleFactor;
+            const canvasHeight = image.height * scaleFactor;
+            
+            // 设置Canvas尺寸
+            canvas.width = canvasWidth;
+            canvas.height = canvasHeight;
+            
+            // 清空Canvas
+            ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+            
+            // 绘制图片
+            ctx.drawImage(image, 0, 0, canvasWidth, canvasHeight);
+            
+            // 设置文字样式
+            ctx.font = `bold ${fontSize * scaleFactor}px Arial`;
+            ctx.fillStyle = captionColor;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            
+            // 计算文字区域起始位置（图片底部）
+            const totalCaptionHeight = captions.length * lineHeight * scaleFactor + (captions.length - 1) * 5 * scaleFactor;
+            const captionStartY = canvasHeight - totalCaptionHeight - padding * scaleFactor;
+            
+            // 绘制多行字幕
+            captions.forEach((caption, index) => {
+                // 计算当前行文字位置
+                const textX = canvasWidth / 2;
+                const textY = captionStartY + index * (lineHeight * scaleFactor + 5 * scaleFactor) + (lineHeight * scaleFactor) / 2;
+                
+                // 测量文字宽度
+                const textWidth = ctx.measureText(caption).width;
+                const backgroundPadding = 20 * scaleFactor;
+                const backgroundWidth = textWidth + backgroundPadding * 2;
+                const backgroundHeight = lineHeight * scaleFactor * 1.2;
+                
+                // 计算背景位置
+                const backgroundX = (canvasWidth - backgroundWidth) / 2;
+                const backgroundY = captionStartY + index * (lineHeight * scaleFactor + 5 * scaleFactor) - 5 * scaleFactor;
+                
+                // 绘制文字背景（切割感效果）
+                ctx.save();
+                ctx.fillStyle = `rgba(0, 0, 0, ${backgroundOpacity})`;
+                ctx.fillRect(backgroundX, backgroundY, backgroundWidth, backgroundHeight);
+                ctx.restore();
+                
+                // 添加文字描边效果
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 3 * scaleFactor;
+                ctx.strokeText(caption, textX, textY);
+                ctx.fillText(caption, textX, textY);
+            });
+            
+            // 绘制水印（如果有）
+            const watermarkText = document.getElementById('watermarkText').value;
+            if (watermarkText.trim()) {
+                const watermarkColor = document.getElementById('watermarkColor').value;
+                const watermarkOpacity = parseInt(document.getElementById('watermarkOpacity').value) / 100;
+                const watermarkSize = parseInt(document.getElementById('watermarkSize').value);
+                
+                // 设置水印样式
+                ctx.font = `${watermarkSize * scaleFactor}px Arial`;
+                ctx.fillStyle = watermarkColor;
+                ctx.globalAlpha = watermarkOpacity;
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'top';
+                
+                // 计算水印位置 - 右上角
+                const watermarkX = canvasWidth - 20 * scaleFactor;
+                const watermarkY = 20 * scaleFactor;
+                
+                // 绘制水印文字
+                ctx.fillText(watermarkText, watermarkX, watermarkY);
+                
+                // 重置透明度
+                ctx.globalAlpha = 1.0;
+            }
+        }
+        
+        // 处理图片上传
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) {
+                return;
+            }
+            
+            // 验证文件类型
+            if (!file.type.startsWith('image/')) {
+                alert('请上传有效的图片文件！');
+                event.target.value = ''; // 清空文件输入
+                return;
+            }
+            
+            // 验证文件大小
+            if (file.size > CONFIG.MAX_IMAGE_SIZE) {
+                alert(`图片大小不能超过 ${CONFIG.MAX_IMAGE_SIZE / (1024 * 1024)}MB！`);
+                event.target.value = ''; // 清空文件输入
+                return;
+            }
+            
+            // 显示加载状态
+            showLoadingState(true);
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    uploadedImage = this;
+                    const previewImg = document.getElementById('previewImage');
+                    previewImg.src = e.target.result;
+                    previewImg.style.display = 'block';
+                    
+                    // 更新实时预览
+                    updateRealTimePreview();
+                    
+                    // 隐藏加载状态
+                    showLoadingState(false);
+                };
+                
+                img.onerror = function() {
+                    alert('图片加载失败，请尝试其他图片！');
+                    event.target.value = ''; // 清空文件输入
+                    showLoadingState(false);
+                };
+                
+                img.src = e.target.result;
+            };
+            
+            reader.onerror = function() {
+                alert('文件读取失败，请尝试其他图片！');
+                event.target.value = ''; // 清空文件输入
+                showLoadingState(false);
+            };
+            
+            reader.readAsDataURL(file);
+        }
+        
+        // 显示/隐藏加载状态
+        function showLoadingState(show) {
+            const generateBtn = document.querySelector('.generate-btn');
+            if (show) {
+                generateBtn.disabled = true;
+                generateBtn.textContent = '加载中...';
+            } else {
+                generateBtn.disabled = false;
+                generateBtn.textContent = '生成带字幕的图片';
+            }
+        }
+        
+        // 生成带字幕的图片
+        function generateImageWithCaption() {
+            if (!uploadedImage) {
+                alert('请先上传图片！');
+                return;
+            }
+            
+            const captionText = document.getElementById('captionText').value;
+            if (!captionText.trim()) {
+                alert('请输入字幕内容！');
+                return;
+            }
+            
+            // 显示加载状态
+            showLoadingState(true);
+            
+            // 使用setTimeout避免UI阻塞
+            setTimeout(() => {
+                try {
+                    const canvas = document.getElementById('resultCanvas');
+                    drawImageWithCaption(canvas, uploadedImage, false);
+                    
+                    // 显示结果
+                    const resultImage = document.getElementById('resultImage');
+                    const downloadLink = document.getElementById('downloadLink');
+                    
+                    resultImage.src = canvas.toDataURL('image/png');
+                    resultImage.classList.remove('hidden');
+                    
+                    downloadLink.href = resultImage.src;
+                    downloadLink.classList.remove('hidden');
+                } catch (error) {
+                    console.error('生成图片失败：', error);
+                    alert('生成图片失败，请尝试调整图片大小或文字内容！');
+                } finally {
+                    // 隐藏加载状态
+                    showLoadingState(false);
+                }
+            }, 100);
+        }
+    </script>
+</body>
+</html>
